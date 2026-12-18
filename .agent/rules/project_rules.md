@@ -2,16 +2,16 @@
 trigger: always_on
 ---
 
-# Project Rules: ggSwarm
+# Project Rules: SkyFlies
 
 ## 1. Architecture (MANDATORY)
 
 - **Framework:** Isaac Lab DirectRLEnv + SKRL PPO (single-agent, shared policy)
 - **CTDE:** Centralized Training, Decentralized Execution
-- **Env:** `GgswarmEnv(DirectRLEnv)` — 1 Crazyflie per env, PPO trains shared policy
-- **Config:** `GgswarmEnvCfg(DirectRLEnvCfg)` — all tunable params are cfg fields
-- **Task ID:** `ggswarm-v0`
-- **Viz:** `source/ggswarm/ggswarm/viz/` — trajectory plots, NVENC video recorder
+- **Env:** `SkyfliesEnv(DirectRLEnv)` — 1 Crazyflie per env, PPO trains shared policy
+- **Config:** `SkyfliesEnvCfg(DirectRLEnvCfg)` — all tunable params are cfg fields
+- **Task ID:** `skyflies-v0`
+- **Viz:** `source/skyflies/skyflies/viz/` — trajectory plots, NVENC video recorder
 - Source of truth: `docs/phases/` for phase documentation
 
 ## 2. Status Reporting (MANDATORY)
@@ -35,7 +35,7 @@ trigger: always_on
 ## 5. Technical Terminology (Spelling Exceptions)
 
 - **Frameworks/Tools:** Isaac Lab, `isaaclab`, `isaacsim`, `conda`, `PyPI`.
-- **Project Specific:** `ggSwarm`, `ggswarm`, `Crazyflie`, CTDE, PPO.
+- **Project Specific:** `SkyFlies`, `skyflies`, `Crazyflie`, CTDE, PPO.
 - **Technical Shorthand:** `cfg`, `envs`, `quat`, `lin_vel`, `ang_vel`,
   `pos_w`, `rel_pos`, `multirotor`.
 - **User Context:** `gkuep`.
@@ -57,7 +57,7 @@ trigger: always_on
 ## 8. Reward Function Hygiene (MANDATORY)
 
 - **RULE:** Every reward component MUST have a corresponding scale
-  parameter in `GgswarmEnvCfg` (e.g. `lin_vel_reward_scale`).
+  parameter in `SkyfliesEnvCfg` (e.g. `lin_vel_reward_scale`).
 - **RULE:** Reward components that are planned but not yet active MUST
   be set to `0.0` in the config, NOT commented out.
 - **RULE:** Any change to the reward function MUST be logged in
@@ -70,12 +70,12 @@ trigger: always_on
 - GCE is for training only — play/video/TB must run locally.
 - Always run a local smoke test (5 iterations) before GCE launch.
 - After GCE training, push logs to `gs://gg-swarm-training-logs`.
-- **Log naming:** Serialized run labels — `train_ggswarm_p2a-1.log`, `p2a-2.log`, etc. Must match `--log_subdir` phase.
+- **Log naming:** Serialized run labels — `train_skyflies_p2a-1.log`, `p2a-2.log`, etc. Must match `--log_subdir` phase.
 
 ## 10. Video Recording
 
 - Always pass `--video_prefix <run_label>` for traceability.
-- Videos use NVENC H.264 via `ggswarm.viz.nvenc_recorder`.
+- Videos use NVENC H.264 via `skyflies.viz.nvenc_recorder`.
 - Default resolution: 1920×1080.
 
 ## 11. Hard Deadline
