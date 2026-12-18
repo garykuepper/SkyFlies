@@ -1,7 +1,7 @@
 """Unit tests for UwbRangingSim (pure torch, no Isaac)."""
 import torch
 
-from ggswarm.ranging import UwbRangingSim
+from skyflies.ranging import UwbRangingSim
 
 E, A = 64, 8
 DEV = torch.device("cpu")

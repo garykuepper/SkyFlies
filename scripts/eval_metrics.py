@@ -1,10 +1,10 @@
-"""Post-processing metrics script for ggSwarm evaluation.
+"""Post-processing metrics script for SkyFlies evaluation.
 
 Computes presentation-ready metrics from trajectory data and TB logs.
 Run after play.py with --trajectories to analyze recorded data.
 
 Usage:
-    python scripts/eval_metrics.py --run_dir logs/skrl/ggswarm/p4/<run>
+    python scripts/eval_metrics.py --run_dir logs/skrl/skyflies/p4/<run>
 """
 
 from __future__ import annotations
@@ -193,7 +193,7 @@ def print_report(run_dir: Path, tb_metrics: dict):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="ggSwarm evaluation metrics")
+    parser = argparse.ArgumentParser(description="SkyFlies evaluation metrics")
     parser.add_argument("--run_dir", type=str, required=True,
                         help="Path to training run directory")
     args = parser.parse_args()

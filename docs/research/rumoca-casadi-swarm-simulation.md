@@ -1,6 +1,6 @@
-# Rumoca & Symbolic Simulation Workflow for ggSwarm
+# Rumoca & Symbolic Simulation Workflow for SkyFlies
 
-This document details how **Rumoca** (Rust Modelica compiler) and symbolic mathematics backends support decentralized swarm control (GNN + CBF-QP) research in **ggSwarm**.
+This document details how **Rumoca** (Rust Modelica compiler) and symbolic mathematics backends support decentralized swarm control (GNN + CBF-QP) research in **SkyFlies**.
 
 ---
 
@@ -29,7 +29,7 @@ flowchart LR
 
 While Rumoca handles equation compilation and optimization, multi-agent evaluation requires a 3D environment simulator:
 
-| Simulator | Strengths | Swarm Scale | Best Use Case in ggSwarm |
+| Simulator | Strengths | Swarm Scale | Best Use Case in SkyFlies |
 | :--- | :--- | :--- | :--- |
 | **PyBullet** | Lightweight Python API, fast rigid-body collision checks. | 100+ agents | Fast RL / GNN training loops & policy evaluation. |
 | **Crazyswarm2 / Webots** | Native ROS 2 interface, built-in multi-quadrotor physics. | 20–50 agents | Decentralized CBF-QP flight controller testing. |
@@ -37,7 +37,7 @@ While Rumoca handles equation compilation and optimization, multi-agent evaluati
 
 ---
 
-## 3. Integration Plan with ggSwarm Pipeline
+## 3. Integration Plan with SkyFlies Pipeline
 
 1. **Offline Optimization:** Use **Rumoca + CasADi** to derive nominal control laws and verify CBF feasibility bounds under parameter uncertainty.
 2. **Algorithm Execution:** Run GNN policy + CBF-QP safety filter in **PyBullet** or **Crazyswarm2**.

@@ -1,5 +1,5 @@
 """
-tron_env.py — Cinematic Tron environment for ggSwarm showcase.
+tron_env.py — Cinematic Tron environment for SkyFlies showcase.
 
 Sets up:
   - Pure black void stage
@@ -366,7 +366,7 @@ class TronRecorder:
         rec.stop()   # saves videos/showcase_<timestamp>.mp4
     """
 
-    def __init__(self, output_dir: str = "videos", prefix: str = "ggswarm_tron",
+    def __init__(self, output_dir: str = "videos", prefix: str = "skyflies_tron",
                  fps: int = 60, width: int = 1920, height: int = 1080):
         self.output_dir = output_dir
         self.prefix = prefix

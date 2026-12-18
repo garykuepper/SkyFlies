@@ -1,7 +1,7 @@
 """Phase 1a replay gate (G1a-4).
 
 Loads the capstone p4-revert-4 actor weights into the MAPPO env's shared
-GNN actor, runs N rollouts in `ggswarm-marl-v0` (shared PhysX scene, A=8
+GNN actor, runs N rollouts in `skyflies-marl-v0` (shared PhysX scene, A=8
 drones per env), and compares per-rollout metrics against the captured
 `logs/ref/v1.0.0-capstone/rollouts_metadata.json` reference distribution.
 
@@ -13,7 +13,7 @@ doesn't surface it).
 Capstone checkpoint format (verified): top-level dict with `policy`,
 `value`, `optimizer`, `state_preprocessor`, `value_preprocessor` keys.
 Both `policy` and `value` are state_dicts of the same single-agent
-GgswarmGNNPolicy module. We load `policy` into the MAPPO actor and the
+SkyfliesGNNPolicy module. We load `policy` into the MAPPO actor and the
 state_preprocessor stats into the MAPPO state_preprocessor (per drone
 obs normalization). Value head + value_preprocessor are inference-time
 no-ops (only used during training updates).
@@ -70,11 +70,11 @@ if args.video:
 app_launcher = AppLauncher(args)
 simulation_app = app_launcher.app
 
-import ggswarm.tasks  # noqa: F401, E402
+import skyflies.tasks  # noqa: F401, E402
 import gymnasium as gym  # noqa: E402
 import torch  # noqa: E402
-from ggswarm.checkpoint_utils import init_state_preprocessor, load_actor_weights  # noqa: E402
-from ggswarm.gnn_policy import GgswarmGNNPolicy  # noqa: E402
+from skyflies.checkpoint_utils import init_state_preprocessor, load_actor_weights  # noqa: E402
+from skyflies.gnn_policy import SkyfliesGNNPolicy  # noqa: E402
 
 from isaaclab_rl.skrl import SkrlVecEnvWrapper  # noqa: E402
 
@@ -95,19 +95,19 @@ def build_env(
     video_prefix: str | None = None,
 ):
     """Build the MARL env, optionally wrapped with NvencRecorder for video."""
-    env_cfg = parse_env_cfg("ggswarm-marl-v0", num_envs=num_envs, use_fabric=True)
+    env_cfg = parse_env_cfg("skyflies-marl-v0", num_envs=num_envs, use_fabric=True)
     env_cfg.scene.num_envs = num_envs
     env_cfg.episode_length_s = play_length * env_cfg.decimation * env_cfg.sim.dt + 1.0
     env_cfg.formation_centroid = (0.0, 0.0, 1.0)
     env_cfg.dropout_enabled = False
     env_cfg.forest_enabled = forest
     env = gym.make(
-        "ggswarm-marl-v0",
+        "skyflies-marl-v0",
         cfg=env_cfg,
         render_mode="rgb_array" if video else None,
     )
     if video:
-        from ggswarm.viz.nvenc_recorder import NvencRecorder  # noqa: PLC0415
+        from skyflies.viz.nvenc_recorder import NvencRecorder  # noqa: PLC0415
 
         env = NvencRecorder(
             env,
@@ -274,14 +274,14 @@ def main() -> int:
         seeds = seeds[:1]
 
     agent0 = env.possible_agents[0]
-    actor = GgswarmGNNPolicy(
+    actor = SkyfliesGNNPolicy(
         observation_space=env.observation_space(agent0),
         action_space=env.action_space(agent0),
         device=device,
         num_neighbors=env_cfg.num_neighbors,
         num_agents=NUM_AGENTS,
     )
-    GgswarmGNNPolicy.init_edge_cache(memory_size=1, num_envs=env.num_envs * NUM_AGENTS)
+    SkyfliesGNNPolicy.init_edge_cache(memory_size=1, num_envs=env.num_envs * NUM_AGENTS)
 
     sp_stats = load_actor_weights(args.checkpoint, actor, device)
     actor.to(device)  # force move all params to device after state_dict load

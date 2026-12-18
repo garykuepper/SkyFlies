@@ -3,8 +3,8 @@ import math
 
 import torch
 
-from ggswarm.localization import DecentralizedLocalizer
-from ggswarm.ranging import UwbRangingSim
+from skyflies.localization import DecentralizedLocalizer
+from skyflies.ranging import UwbRangingSim
 
 E, A, DT = 32, 8, 0.02
 DEV = torch.device("cpu")

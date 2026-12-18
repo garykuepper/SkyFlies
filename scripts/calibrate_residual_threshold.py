@@ -1,14 +1,14 @@
 """Stage 4a: calibrate the localizer's pre-fit-residual fault threshold.
 
-Runs the trained MAPPO policy in `ggswarm-marl-v0` with localization on and
+Runs the trained MAPPO policy in `skyflies-marl-v0` with localization on and
 the fault-test/injection/dropout paths forced off, harvests the
 `DecentralizedLocalizer` PRE-FIT innovation residual (see
-`localization.py`'s class docstring and `ggswarm_marl_env.py::_update_localization`
+`localization.py`'s class docstring and `skyflies_marl_env.py::_update_localization`
 for the per-tick call order: `update_residuals()` computes this residual
 *before* any Gauss-Newton correction, which is exactly what `run_fault_test`
 consumes at flag time) from alive drones during policy rollout, and prints
 `residual_mu` / `residual_sigma` (plus a mu+3*sigma flag-threshold estimate
-and the p99.9 sample) for the user to paste into `GgswarmMarlEnvCfg`.
+and the p99.9 sample) for the user to paste into `SkyfliesMarlEnvCfg`.
 
 Policy-in-the-loop, not a hover test: the residual is measured over the
 policy's real maneuver envelope, not just steady hover, so a per-env warmup period
@@ -36,11 +36,11 @@ args = parser.parse_args()
 app_launcher = AppLauncher(args)
 simulation_app = app_launcher.app
 
-import ggswarm.tasks  # noqa: F401, E402
+import skyflies.tasks  # noqa: F401, E402
 import gymnasium as gym  # noqa: E402
 import torch  # noqa: E402
-from ggswarm.checkpoint_utils import init_state_preprocessor, load_actor_weights  # noqa: E402
-from ggswarm.gnn_policy import GgswarmGNNPolicy  # noqa: E402
+from skyflies.checkpoint_utils import init_state_preprocessor, load_actor_weights  # noqa: E402
+from skyflies.gnn_policy import SkyfliesGNNPolicy  # noqa: E402
 
 from isaaclab_rl.skrl import SkrlVecEnvWrapper  # noqa: E402
 
@@ -51,13 +51,13 @@ NUM_AGENTS = 8
 
 def build_env(num_envs: int):
     """Build the MARL env with localization on and all fault paths forced off."""
-    env_cfg = parse_env_cfg("ggswarm-marl-v0", num_envs=num_envs, use_fabric=True)
+    env_cfg = parse_env_cfg("skyflies-marl-v0", num_envs=num_envs, use_fabric=True)
     env_cfg.scene.num_envs = num_envs
     env_cfg.loc_enabled = True
     env_cfg.residual_test_enabled = False
     env_cfg.fault_inject_enabled = False
     env_cfg.dropout_enabled = False
-    env = gym.make("ggswarm-marl-v0", cfg=env_cfg, render_mode=None)
+    env = gym.make("skyflies-marl-v0", cfg=env_cfg, render_mode=None)
     return SkrlVecEnvWrapper(env, ml_framework="torch"), env_cfg
 
 
@@ -66,14 +66,14 @@ def main() -> int:
     device = env.device
 
     agent0 = env.possible_agents[0]
-    actor = GgswarmGNNPolicy(
+    actor = SkyfliesGNNPolicy(
         observation_space=env.observation_space(agent0),
         action_space=env.action_space(agent0),
         device=device,
         num_neighbors=env_cfg.num_neighbors,
         num_agents=NUM_AGENTS,
     )
-    GgswarmGNNPolicy.init_edge_cache(memory_size=1, num_envs=env.num_envs * NUM_AGENTS)
+    SkyfliesGNNPolicy.init_edge_cache(memory_size=1, num_envs=env.num_envs * NUM_AGENTS)
 
     sp_stats = load_actor_weights(args.checkpoint, actor, device)
     actor.to(device)  # force move all params to device after state_dict load
@@ -122,7 +122,7 @@ def main() -> int:
     print(f"residual_sigma   = {sigma:.4f}")
     print(f"mu + 3*sigma     = {mu + 3 * sigma:.4f}   (flag threshold)")
     print(f"p99.9 residual   = {p999:.4f}   (sanity: should sit near the threshold)")
-    print("Paste residual_mu / residual_sigma into GgswarmMarlEnvCfg.")
+    print("Paste residual_mu / residual_sigma into SkyfliesMarlEnvCfg.")
 
     env.close()
     simulation_app.close()

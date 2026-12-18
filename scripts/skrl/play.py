@@ -33,7 +33,7 @@ parser.add_argument(
 parser.add_argument(
     "--prefix",
     type=str,
-    default="ggswarm",
+    default="skyflies",
     help="Filename prefix for video, trajectories, and CSV (e.g. p4-5-dropout).",
 )
 # Keep --video_prefix as alias for backward compatibility
@@ -220,7 +220,7 @@ import isaaclab_tasks  # noqa: F401
 from isaaclab_tasks.utils import get_checkpoint_path
 from isaaclab_tasks.utils.hydra import hydra_task_config
 
-import ggswarm.tasks  # noqa: F401
+import skyflies.tasks  # noqa: F401
 
 # config shortcuts
 if args_cli.agent is None:
@@ -758,7 +758,7 @@ def main(
 
     # Override formation shape at play time (--formation arg)
     if args_cli.formation and args_cli.num_agents > 1:
-        from ggswarm.formations import get_formation  # noqa: PLC0415
+        from skyflies.formations import get_formation  # noqa: PLC0415
 
         base = env.unwrapped
         A = base.cfg.num_agents
@@ -777,7 +777,7 @@ def main(
 
     # wrap for video recording (NVENC H.264 hardware encoder)
     if args_cli.video:
-        from ggswarm.viz.nvenc_recorder import NvencRecorder
+        from skyflies.viz.nvenc_recorder import NvencRecorder
 
         # Phase 5 cinematic clips go to a clean top-level videos/showcase/ dir
         # so they're easy to find for stitching. Standard play videos stay
@@ -817,17 +817,17 @@ def main(
         from skrl.memories.torch import RandomMemory
         from skrl.resources.preprocessors.torch import RunningStandardScaler
 
-        from ggswarm.gnn_policy import GgswarmGNNPolicy
+        from skyflies.gnn_policy import SkyfliesGNNPolicy
 
         memory = RandomMemory(memory_size=24, num_envs=env.num_envs, device=env.device)
-        gnn_model = GgswarmGNNPolicy(
+        gnn_model = SkyfliesGNNPolicy(
             observation_space=env.observation_space,
             action_space=env.action_space,
             device=env.device,
             num_neighbors=env_cfg.num_neighbors,
             num_agents=args_cli.num_agents,
         )
-        GgswarmGNNPolicy.init_edge_cache(memory_size=24, num_envs=env.num_envs)
+        SkyfliesGNNPolicy.init_edge_cache(memory_size=24, num_envs=env.num_envs)
         models = {"policy": gnn_model, "value": gnn_model}
 
         ppo_cfg = PPO_DEFAULT_CONFIG.copy()
@@ -1013,7 +1013,7 @@ def main(
                 "[WARN] euler_xyz_from_quat not available; attitude subplot will be empty."
             )
 
-        from ggswarm.viz.trajectory_plots import generate_trajectory_plots
+        from skyflies.viz.trajectory_plots import generate_trajectory_plots
 
         traj_dir = os.path.join(log_dir, "trajectories")
         base_env = env.unwrapped
@@ -1044,7 +1044,7 @@ def main(
                 goal = goal - env_origins.unsqueeze(0)
         T = pos.shape[0]
 
-        csv_fname = f"{args_cli.prefix}-trajectory_data.csv" if args_cli.prefix != "ggswarm" else "trajectory_data.csv"
+        csv_fname = f"{args_cli.prefix}-trajectory_data.csv" if args_cli.prefix != "skyflies" else "trajectory_data.csv"
         csv_path = os.path.join(traj_dir, csv_fname)
         with open(csv_path, "w", newline="") as f:
             writer = csv.writer(f)
@@ -1067,7 +1067,7 @@ def main(
 
         # Save obstacle positions if forest mode
         if args_cli.forest and hasattr(base_env, '_obstacle_pos') and base_env._obstacle_pos is not None:
-            obs_fname = f"{args_cli.prefix}-obstacles.csv" if args_cli.prefix != "ggswarm" else "obstacles.csv"
+            obs_fname = f"{args_cli.prefix}-obstacles.csv" if args_cli.prefix != "skyflies" else "obstacles.csv"
             obs_path = os.path.join(traj_dir, obs_fname)
             obs_pos = base_env._obstacle_pos.cpu()
             obs_r = base_env.cfg.forest_obstacle_radius

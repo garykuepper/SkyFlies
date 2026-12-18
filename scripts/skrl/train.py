@@ -179,8 +179,8 @@ from isaaclab_tasks.utils.hydra import hydra_task_config
 # Initialize logger for this module
 logger = logging.getLogger(__name__)
 
-import ggswarm.tasks  # noqa: F401
-from ggswarm.checkpoint_utils import load_actor_weights
+import skyflies.tasks  # noqa: F401
+from skyflies.checkpoint_utils import load_actor_weights
 
 # Determine the agent configuration entry point based on algorithm or explicit argument
 if args_cli.agent is None:
@@ -314,7 +314,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # recipe for homogeneous agents).
     # ------------------------------------------------------------------
     if algorithm == "mappo":
-        from ggswarm.gnn_policy import GgswarmCentralizedValue, GgswarmGNNPolicy
+        from skyflies.gnn_policy import SkyfliesCentralizedValue, SkyfliesGNNPolicy
         from skrl.memories.torch import RandomMemory
         from skrl.multi_agents.torch.mappo import MAPPO, MAPPO_DEFAULT_CONFIG
         from skrl.resources.preprocessors.torch import RunningStandardScaler
@@ -324,20 +324,20 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         agent0 = possible_agents[0]
 
         # Decentralized actor (per-drone GNN, parameter-shared).
-        shared_actor = GgswarmGNNPolicy(
+        shared_actor = SkyfliesGNNPolicy(
             observation_space=env.observation_space(agent0),
             action_space=env.action_space(agent0),
             device=env.device,
             num_neighbors=env_cfg.num_neighbors,
             num_agents=args_cli.num_agents,
         )
-        GgswarmGNNPolicy.init_edge_cache(
+        SkyfliesGNNPolicy.init_edge_cache(
             memory_size=agent_cfg["agent"]["rollouts"],
             num_envs=env.num_envs * args_cli.num_agents,
         )
 
         # Centralized critic (sees concatenation of all A drone obs per env).
-        shared_critic = GgswarmCentralizedValue(
+        shared_critic = SkyfliesCentralizedValue(
             observation_space=env.state_space(agent0),
             action_space=env.action_space(agent0),
             device=env.device,
@@ -457,7 +457,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # Docs: https://skrl.readthedocs.io/en/latest/api/utils/runner.html
     if args_cli.policy == "gnn":
         # GNN policy: manually create agent with custom GATv2 model
-        from ggswarm.gnn_policy import GgswarmGNNPolicy
+        from skyflies.gnn_policy import SkyfliesGNNPolicy
         from skrl.agents.torch.ppo import PPO, PPO_DEFAULT_CONFIG
         from skrl.memories.torch import RandomMemory
         from skrl.resources.preprocessors.torch import RunningStandardScaler
@@ -465,14 +465,14 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
 
         memory = RandomMemory(memory_size=agent_cfg["agent"]["rollouts"], num_envs=env.num_envs, device=env.device)
 
-        gnn_model = GgswarmGNNPolicy(
+        gnn_model = SkyfliesGNNPolicy(
             observation_space=env.observation_space,
             action_space=env.action_space,
             device=env.device,
             num_neighbors=env_cfg.num_neighbors,
             num_agents=args_cli.num_agents,
         )
-        GgswarmGNNPolicy.init_edge_cache(
+        SkyfliesGNNPolicy.init_edge_cache(
             memory_size=agent_cfg["agent"]["rollouts"],
             num_envs=env.num_envs,
         )

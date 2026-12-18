@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2026, ggSwarm Developers.
+# Copyright (c) 2022-2026, SkyFlies Developers.
 # All rights reserved.
 #
 # SPDX-License-Identifier: MIT

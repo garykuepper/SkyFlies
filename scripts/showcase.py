@@ -1,5 +1,5 @@
 """
-ggSwarm Cinematic Showcase — Tron-inspired demo video for capstone.
+SkyFlies Cinematic Showcase — Tron-inspired demo video for capstone.
 
 Orchestrates an 8-scene cinematic sequence with camera cuts, formation
 morphing, DropoutGuard dropout, and scale-up. Uses tron_env.py for visuals
@@ -7,8 +7,8 @@ and the trained GNN policy for drone control.
 
 Usage:
     env_isaaclab/Scripts/python.exe scripts/showcase.py \
-        --task ggswarm-v0 \
-        --checkpoint logs/skrl/ggswarm/p4/<run>/checkpoints/best_agent.pt \
+        --task skyflies-v0 \
+        --checkpoint logs/skrl/skyflies/p4/<run>/checkpoints/best_agent.pt \
         --num_agents 8
 
 Scenes:
@@ -33,12 +33,12 @@ import sys
 import time
 
 # --- Isaac Lab bootstrap (must be before any omni imports) ---
-parser = argparse.ArgumentParser(description="ggSwarm Cinematic Showcase")
-parser.add_argument("--task", type=str, default="ggswarm-v0")
+parser = argparse.ArgumentParser(description="SkyFlies Cinematic Showcase")
+parser.add_argument("--task", type=str, default="skyflies-v0")
 parser.add_argument("--checkpoint", type=str, required=True)
 parser.add_argument("--num_agents", type=int, default=8)
 parser.add_argument("--output_dir", type=str, default="videos/showcase")
-parser.add_argument("--prefix", type=str, default="ggswarm-showcase")
+parser.add_argument("--prefix", type=str, default="skyflies-showcase")
 parser.add_argument("--test", action="store_true", default=False,
                     help="Quick 5s test run — one scene, polygon formation only.")
 
@@ -57,8 +57,8 @@ import torch
 import isaaclab.sim as sim_utils  # noqa: F401
 from isaaclab.envs import DirectRLEnv
 
-# Register ggswarm task
-import ggswarm.tasks  # noqa: F401
+# Register skyflies task
+import skyflies.tasks  # noqa: F401
 
 from tron_env import setup_tron_environment, TronCameraRig
 
@@ -149,7 +149,7 @@ def main():
         print(f"[SHOWCASE] Could not set viewport camera: {e}")
 
     # --- Video recorder (wraps gym.Env — must be BEFORE SkrlVecEnvWrapper) ---
-    from ggswarm.viz.nvenc_recorder import NvencRecorder
+    from skyflies.viz.nvenc_recorder import NvencRecorder
 
     os.makedirs(args_cli.output_dir, exist_ok=True)
     env = NvencRecorder(
@@ -169,17 +169,17 @@ def main():
     from skrl.memories.torch import RandomMemory
     from skrl.resources.preprocessors.torch import RunningStandardScaler
 
-    from ggswarm.gnn_policy import GgswarmGNNPolicy
+    from skyflies.gnn_policy import SkyfliesGNNPolicy
 
     memory = RandomMemory(memory_size=24, num_envs=num_envs, device=device)
-    gnn_model = GgswarmGNNPolicy(
+    gnn_model = SkyfliesGNNPolicy(
         observation_space=env.observation_space,
         action_space=env.action_space,
         device=device,
         num_neighbors=env_cfg.num_neighbors,
         num_agents=A,
     )
-    GgswarmGNNPolicy.init_edge_cache(memory_size=24, num_envs=num_envs)
+    SkyfliesGNNPolicy.init_edge_cache(memory_size=24, num_envs=num_envs)
     models = {"policy": gnn_model, "value": gnn_model}
 
     ppo_cfg = PPO_DEFAULT_CONFIG.copy()
@@ -224,7 +224,7 @@ def main():
 
         # Formation change
         if scene["formation"] and scene["formation"] != prev_formation:
-            from ggswarm.formations import get_formation
+            from skyflies.formations import get_formation
 
             spacing = base_env.cfg.formation_target_spacing
             radius = spacing / (2 * math.sin(math.pi / max(A, 2)))
@@ -263,7 +263,7 @@ def main():
         if scene["name"] == "swarmraft" and progress < 0.05 and prev_formation != "polygon_recovery":
             alive_count = base_env._agent_alive[:A].sum().item()
             if alive_count < A:
-                from ggswarm.formations import get_formation
+                from skyflies.formations import get_formation
 
                 spacing = base_env.cfg.formation_target_spacing
                 radius = spacing / (2 * math.sin(math.pi / max(alive_count, 2)))

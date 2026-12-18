@@ -5,7 +5,9 @@
 [![Isaac Sim](https://img.shields.io/badge/Isaac%20Sim-5.1-76B900?logo=nvidia&logoColor=white)](https://developer.nvidia.com/isaac-sim)
 ![Capstone](https://img.shields.io/badge/Capstone-Shipped%20Apr%202026-green)
 
-![ggSwarm: A Decentralized Drone Swarm](docs/assets/banner.jpg)
+![SkyFlies: A Decentralized Drone Swarm](docs/assets/banner.jpg)
+
+*(Formerly `ggSwarm`.)*
 
 A learned, graph-attention-based multi-drone formation policy, and the
 research program taking a sim-only capstone toward a real, decentralized
@@ -13,7 +15,7 @@ swarm on hardware.
 
 ## Two programs in one repo
 
-### ggSwarm Capstone (v1, shipped April 2026)
+### SkyFlies Capstone (v1, shipped April 2026)
 
 A simulation-only multi-agent RL drone swarm. Tested whether a single
 GATv2 + PPO policy can replace hand-designed multi-agent coordination
@@ -21,7 +23,7 @@ logic. Yes, within tested scope: 8 drones hold triangle, polygon,
 and letter-G formations with <0.3 m steady-state error, recover from
 mid-episode dropout within 2 s (this mechanism is named `DropoutGuard`
 in the active codebase, renamed from a misnomer; it predates and is
-unrelated to the SwarmRaft-paper-derived localization work in ggSwarm
+unrelated to the SwarmRaft-paper-derived localization work in SkyFlies
 Live), navigate cylinder forests, and the same policy generalizes to
 20 agents without retraining.
 
@@ -29,17 +31,17 @@ Frozen at tag `v1.0.0-capstone` on the `capstone` branch. All
 documentation, phase write-ups, testing report, and run history live
 under [`docs/capstone/`](docs/capstone/).
 
-![ggSwarm highlight](docs/assets/ggswarm-highlight.gif)
+![SkyFlies highlight](docs/assets/ggswarm-highlight.gif)
 
-### ggSwarm Live
+### SkyFlies Live
 
 > Direction changed 2026-09-23. A three-survey review of real swarms
 > moved the plan to a deterministic plan-and-certify core first
-> ([ggChoreo](https://github.com/garykuepper/ggChoreo), private), then online
+> ([Cleared](https://github.com/garykuepper/ggChoreo), private), then online
 > decentralized replanning behind a safety filter, with this repo's
 > GATv2+PPO policy kept as a benchmarked challenger. The program is parked
 > behind a gate; see the
-> [ggSkyGrid plan](https://github.com/garykuepper/ggSkyGrid/blob/main/PLAN.md) (private).
+> [SkyGrid plan](https://github.com/garykuepper/ggSkyGrid/blob/main/PLAN.md) (private).
 > The description below is the July 2026 plan and is kept as history.
 
 Real-hardware research program. Takes the capstone policy out of an
@@ -49,30 +51,30 @@ Phase 1 (sim) covers proper decentralization (no anchors, no central
 coordinator) and downwash/aero physics fidelity. Phase 2
 (hardware) is a goal list, without a detailed plan, for getting the policy
 flying on real drones. See
-[`docs/ggswarm_live/vision.md`](docs/ggswarm_live/vision.md).
+[`docs/skyflies_live/vision.md`](docs/skyflies_live/vision.md).
 
-Phase 1's decentralization work runs on the `ggswarm-marl-v0` task
-(shared-scene MAPPO, `GgswarmMarlEnv`) instead of the capstone's
-single-agent `ggswarm-v0`. The peer-to-peer localization slice (drones
+Phase 1's decentralization work runs on the `skyflies-marl-v0` task
+(shared-scene MAPPO, `SkyfliesMarlEnv`) instead of the capstone's
+single-agent `skyflies-v0`. The peer-to-peer localization slice (drones
 estimating their own position from simulated UWB ranging and onboard
 odometry instead of reading it from the simulator) is implemented in
 shadow mode (obs still ground truth, estimator runs and logs) with
 Isaac-side validation pending; see
-[`docs/ggswarm_live/decentralization_plan.md`](docs/ggswarm_live/decentralization_plan.md)
+[`docs/skyflies_live/decentralization_plan.md`](docs/skyflies_live/decentralization_plan.md)
 for the design and staged rollout.
 
-The drone-light-show project is ggSkylight, a separate repo. Since
-2026-09-23 both share the ggChoreo planner, and ggSkylight's show drone
+The drone-light-show project is SkyLight, a separate repo. Since
+2026-09-23 both share the Cleared planner, and SkyLight's show drone
 is the planned outdoor platform. The earlier combined plan is preserved at
-[`docs/ggswarm_live/archive/`](docs/ggswarm_live/archive/) for reference.
+[`docs/skyflies_live/archive/`](docs/skyflies_live/archive/) for reference.
 
 ## Table of Contents
 
 - [Two programs in one repo](#two-programs-in-one-repo)
-  - [ggSwarm Capstone (v1, shipped April 2026)](#ggswarm-capstone-v1-shipped-april-2026)
-  - [ggSwarm Live](#ggswarm-live)
+  - [SkyFlies Capstone (v1, shipped April 2026)](#skyflies-capstone-v1-shipped-april-2026)
+  - [SkyFlies Live](#skyflies-live)
 - [Project Navigation](#project-navigation)
-  - [ggSwarm Live](#ggswarm-live-1)
+  - [SkyFlies Live](#skyflies-live-1)
   - [Capstone (frozen)](#capstone-frozen)
 - [Quickstart](#quickstart)
 - [Training and Playback (capstone-era sim)](#training-and-playback-capstone-era-sim)
@@ -83,20 +85,20 @@ is the planned outdoor platform. The earlier combined plan is preserved at
 
 Top-level docs splitter: [`docs/README.md`](docs/README.md).
 
-### ggSwarm Live
+### SkyFlies Live
 
-- [Program overview](docs/ggswarm_live/README.md)
-- [Vision](docs/ggswarm_live/vision.md)
-- [Decentralization detail plan](docs/ggswarm_live/decentralization_plan.md): peer-to-peer localization design and staged rollout
+- [Program overview](docs/skyflies_live/README.md)
+- [Vision](docs/skyflies_live/vision.md)
+- [Decentralization detail plan](docs/skyflies_live/decentralization_plan.md): peer-to-peer localization design and staged rollout
 - Phases:
-  [0 capstone baseline](docs/ggswarm_live/phases/phase0_capstone_baseline.md) ·
-  [1 sim: decentralization + downwash](docs/ggswarm_live/phases/phase1_sim.md) ·
-  [2 hardware transfer](docs/ggswarm_live/phases/phase2_hardware.md)
-- [Backlog](docs/ggswarm_live/backlog.md): loose, unscheduled ideas
-- [References](docs/ggswarm_live/references.md)
-- [Archive](docs/ggswarm_live/archive/): earlier 18-phase plan, kept for reference
-- Status: [changelog](docs/ggswarm_live/status/changelog.md) ·
-  [log](docs/ggswarm_live/status/log.md)
+  [0 capstone baseline](docs/skyflies_live/phases/phase0_capstone_baseline.md) ·
+  [1 sim: decentralization + downwash](docs/skyflies_live/phases/phase1_sim.md) ·
+  [2 hardware transfer](docs/skyflies_live/phases/phase2_hardware.md)
+- [Backlog](docs/skyflies_live/backlog.md): loose, unscheduled ideas
+- [References](docs/skyflies_live/references.md)
+- [Archive](docs/skyflies_live/archive/): earlier 18-phase plan, kept for reference
+- Status: [changelog](docs/skyflies_live/status/changelog.md) ·
+  [log](docs/skyflies_live/status/log.md)
 
 ### Capstone (frozen)
 
@@ -121,8 +123,8 @@ Top-level docs splitter: [`docs/README.md`](docs/README.md).
 ## Quickstart
 
 The current installable code is the capstone simulation stack
-(`ggswarm-v0` Isaac Lab task). Hardware work (Crazyflie, then the
-ArduPilot show drone) is gated in the ggSkyGrid plan.
+(`skyflies-v0` Isaac Lab task). Hardware work (Crazyflie, then the
+ArduPilot show drone) is gated in the SkyGrid plan.
 
 > Isaac Lab is expected to be installed inside your Python virtual environment.
 > No sibling `IsaacLab` repository clone is required for this project setup.
@@ -131,7 +133,7 @@ ArduPilot show drone) is gated in the ggSkyGrid plan.
 
    ```powershell
    git clone https://github.com/garykuepper/ggSwarm.git
-   cd ggSwarm
+   cd SkyFlies
    ```
 
 2. Create and activate a Python 3.11 virtual environment:
@@ -149,7 +151,7 @@ ArduPilot show drone) is gated in the ggSkyGrid plan.
 4. Install this package:
 
    ```powershell
-   pip install -e source/ggswarm
+   pip install -e source/skyflies
    ```
 
 5. If you encounter Windows HDF5 DLL conflicts, pin `h5py`:
@@ -161,28 +163,28 @@ ArduPilot show drone) is gated in the ggSkyGrid plan.
 ## Training and Playback (capstone-era sim)
 
 The capstone training and playback workflow still runs from this branch
-against `ggswarm-v0`. The capstone tree is frozen, but its code path still runs, and Phase 1 of ggSwarm Live
+against `skyflies-v0`. The capstone tree is frozen, but its code path still runs, and Phase 1 of SkyFlies Live
 (shared-scene multi-drone training) builds on it directly.
 
 ```powershell
 # Train (local, headless)
 env_isaaclab/Scripts/python.exe scripts/skrl/train.py --headless `
-  --task ggswarm-v0 --num_envs 512 --max_iterations 500 --log_subdir p2a
+  --task skyflies-v0 --num_envs 512 --max_iterations 500 --log_subdir p2a
 
 # Play a checkpoint (GUI)
-python scripts/skrl/play.py --task ggswarm-v0 `
-  --checkpoint logs/skrl/ggswarm/p2a/<run>/checkpoints/best_agent.pt
+python scripts/skrl/play.py --task skyflies-v0 `
+  --checkpoint logs/skrl/skyflies/p2a/<run>/checkpoints/best_agent.pt
 
 # Record video (NVENC H.264)
-python scripts/skrl/play.py --task ggswarm-v0 `
+python scripts/skrl/play.py --task skyflies-v0 `
   --checkpoint <path> --video --video_prefix p2a-1
 
 # Generate trajectory diagnostic plots
-python scripts/skrl/play.py --task ggswarm-v0 `
+python scripts/skrl/play.py --task skyflies-v0 `
   --checkpoint <path> --trajectories
 
 # TensorBoard
-tensorboard --logdir logs/skrl/ggswarm
+tensorboard --logdir logs/skrl/skyflies
 ```
 
 For capstone-era training operations (GCE launches, log-sync workflow,
@@ -191,7 +193,7 @@ post-training analysis), see
 
 ## Pure-Torch Test Suite (Phase 1 localization)
 
-The `ggswarm.ranging` and `ggswarm.localization` modules (simulated UWB
+The `skyflies.ranging` and `skyflies.localization` modules (simulated UWB
 peer ranging and the decentralized position estimator) are pure torch
 with no Isaac dependency, so their tests run without Isaac Sim installed.
 That allows fast iteration on any machine, including CI:
@@ -203,7 +205,7 @@ python -m venv .venv-tests
 .venv-tests/bin/python -m pytest tests/ -q
 ```
 
-See [`docs/ggswarm_live/decentralization_plan.md`](docs/ggswarm_live/decentralization_plan.md)
+See [`docs/skyflies_live/decentralization_plan.md`](docs/skyflies_live/decentralization_plan.md)
 for what these modules do and the staged plan for wiring them into the
 live training obs pipeline.
 

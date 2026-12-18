@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 # Capstone training tree lives under _capstone_archive/ post 2026-05-01.
-SRC_DIR = REPO / "logs/skrl/ggswarm/_capstone_archive/p4/2026-04-06_21-09-24_ppo_torch/trajectories"
+SRC_DIR = REPO / "logs/skrl/skyflies/_capstone_archive/p4/2026-04-06_21-09-24_ppo_torch/trajectories"
 DST_DIR = REPO / "logs/ref/v1.0.0-capstone"
 # Promoted canonical checkpoint location (independent of the archive path).
 CKPT = REPO / "logs/ref/v1.0.0-capstone/best_agent.pt"
@@ -101,7 +101,7 @@ def main() -> None:
         "checkpoint_sha256": sha256(CKPT),
         "capstone_commit": "c33d339",
         "capstone_tag": "v1.0.0-capstone",
-        "task": "ggswarm-v0",
+        "task": "skyflies-v0",
         "num_agents": NUM_AGENTS,
         "play_length": PLAY_LENGTH,
         "seeds": SEEDS,

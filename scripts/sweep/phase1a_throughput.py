@@ -21,7 +21,7 @@ from pathlib import Path
 # Sweep configuration. Each row uses 5 iters * 24 rollouts = 120 sim steps.
 ENV_COUNTS = [16, 32, 64, 128, 256, 512]
 MAX_ITERS = 5
-TASK = "ggswarm-marl-v0"
+TASK = "skyflies-marl-v0"
 ALGORITHM = "MAPPO"
 REPO = Path(__file__).resolve().parents[2]
 PYTHON = str(REPO / "env_isaaclab" / "Scripts" / "python.exe")

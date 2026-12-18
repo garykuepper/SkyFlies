@@ -1,8 +1,8 @@
 """Stage 4b: localization scorecard evaluation (Loc-b gate).
 
-Runs the trained MAPPO policy in `ggswarm-marl-v0` with localization on and
+Runs the trained MAPPO policy in `skyflies-marl-v0` with localization on and
 the fault-test/recovery paths enabled (see `localization.py`'s class
-docstring and `ggswarm_marl_env.py::_update_localization` for the per-tick
+docstring and `skyflies_marl_env.py::_update_localization` for the per-tick
 call order: `propagate -> measure -> update_residuals -> run_fault_test ->
 correct -> recover`), and prints the Loc-b gate scorecard: steady-state RMSE,
 false-positive flag rate, false-negative rate, recovery containment /
@@ -12,7 +12,7 @@ Two modes:
   --mode honest  fault_inject_enabled=False. Every drone-step is "never
                  faulted"; measures RMSE + FP rate under normal operation.
   --mode fault   fault_inject_enabled=True. `_fault_mask` designates victim
-                 drone(s) per env (`ggswarm_marl_env.py::_reset_idx`); a
+                 drone(s) per env (`skyflies_marl_env.py::_reset_idx`); a
                  persistent ranging bias triggers at that env's `_fault_step`
                  (see `ranging.py::inject_fault` docstring: "persistent range
                  bias until reset_idx" — it does NOT self-clear, so a flagged
@@ -85,11 +85,11 @@ args = parser.parse_args()
 app_launcher = AppLauncher(args)
 simulation_app = app_launcher.app
 
-import ggswarm.tasks  # noqa: F401, E402
+import skyflies.tasks  # noqa: F401, E402
 import gymnasium as gym  # noqa: E402
 import torch  # noqa: E402
-from ggswarm.checkpoint_utils import init_state_preprocessor, load_actor_weights  # noqa: E402
-from ggswarm.gnn_policy import GgswarmGNNPolicy  # noqa: E402
+from skyflies.checkpoint_utils import init_state_preprocessor, load_actor_weights  # noqa: E402
+from skyflies.gnn_policy import SkyfliesGNNPolicy  # noqa: E402
 
 from isaaclab_rl.skrl import SkrlVecEnvWrapper  # noqa: E402
 
@@ -101,7 +101,7 @@ CONTAINMENT_THRESHOLD_M = 0.20  # brief's recovery gate: error must never exceed
 
 def build_env(num_envs: int, mode: str, residual_mu: float, residual_sigma: float):
     """Build the MARL env with localization + fault-test/recovery on, fault injection gated by mode."""
-    env_cfg = parse_env_cfg("ggswarm-marl-v0", num_envs=num_envs, use_fabric=True)
+    env_cfg = parse_env_cfg("skyflies-marl-v0", num_envs=num_envs, use_fabric=True)
     env_cfg.scene.num_envs = num_envs
     env_cfg.loc_enabled = True
     env_cfg.residual_test_enabled = True
@@ -110,7 +110,7 @@ def build_env(num_envs: int, mode: str, residual_mu: float, residual_sigma: floa
     env_cfg.dropout_enabled = False
     env_cfg.residual_mu = residual_mu
     env_cfg.residual_sigma = residual_sigma
-    env = gym.make("ggswarm-marl-v0", cfg=env_cfg, render_mode=None)
+    env = gym.make("skyflies-marl-v0", cfg=env_cfg, render_mode=None)
     return SkrlVecEnvWrapper(env, ml_framework="torch"), env_cfg
 
 
@@ -121,14 +121,14 @@ def main() -> int:
     A = env_cfg.num_agents
 
     agent0 = env.possible_agents[0]
-    actor = GgswarmGNNPolicy(
+    actor = SkyfliesGNNPolicy(
         observation_space=env.observation_space(agent0),
         action_space=env.action_space(agent0),
         device=device,
         num_neighbors=env_cfg.num_neighbors,
         num_agents=NUM_AGENTS,
     )
-    GgswarmGNNPolicy.init_edge_cache(memory_size=1, num_envs=env.num_envs * NUM_AGENTS)
+    SkyfliesGNNPolicy.init_edge_cache(memory_size=1, num_envs=env.num_envs * NUM_AGENTS)
 
     sp_stats = load_actor_weights(args.checkpoint, actor, device)
     actor.to(device)  # force move all params to device after state_dict load
