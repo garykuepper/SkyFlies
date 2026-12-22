@@ -8,7 +8,7 @@ A simulation-only multi-agent RL drone swarm — Isaac Lab + SKRL PPO with
 GATv2 graph attention. Shipped as a CSULB capstone deliverable on
 2026-04-24. **Frozen.** All capstone documentation lives under
 [`capstone/`](capstone/) and the snapshot is tagged `v1.0.0-capstone`
-on the `capstone` branch.
+in the [ggSwarm repo](https://github.com/garykuepper/ggSwarm).
 
 Start here: [`capstone/README.md`](capstone/README.md).
 

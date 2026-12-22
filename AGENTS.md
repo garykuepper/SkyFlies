@@ -15,7 +15,8 @@ Archived regulatory copies are not proof of current rules.
 The repo hosts two programs:
 
 - **SkyFlies Capstone (v1):** shipped 2026-04-24 and frozen. Docs in
-  `docs/capstone/`, tag `v1.0.0-capstone`, branch `capstone`. Edit
+  `docs/capstone/`; code in the public `garykuepper/ggSwarm` repo, tag
+  `v1.0.0-capstone`, branch `capstone`. Edit
   `docs/capstone/**` only to fix dangling links during reorgs.
 - **SkyFlies Live:** status and priorities live in
   `~/SkyGrid/PLAN.md`; link to it. Since 2026-09-23 a

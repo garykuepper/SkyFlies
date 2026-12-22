@@ -7,7 +7,7 @@
 
 ![SkyFlies: A Decentralized Drone Swarm](docs/assets/banner.jpg)
 
-*(Formerly `ggSwarm`.)*
+*Grew out of my capstone, [ggSwarm](https://github.com/garykuepper/ggSwarm).*
 
 A learned, graph-attention-based multi-drone formation policy, and the
 research program taking a sim-only capstone toward a real, decentralized
@@ -27,8 +27,8 @@ unrelated to the SwarmRaft-paper-derived localization work in SkyFlies
 Live), navigate cylinder forests, and the same policy generalizes to
 20 agents without retraining.
 
-Frozen at tag `v1.0.0-capstone` on the `capstone` branch. All
-documentation, phase write-ups, testing report, and run history live
+The finished code is frozen in the [ggSwarm repo](https://github.com/garykuepper/ggSwarm) at tag
+`v1.0.0-capstone`. All documentation, phase write-ups, testing report, and run history live
 under [`docs/capstone/`](docs/capstone/).
 
 ![SkyFlies highlight](docs/assets/ggswarm-highlight.gif)
@@ -132,7 +132,7 @@ ArduPilot show drone) is gated in the SkyGrid plan.
 1. Clone the repo:
 
    ```powershell
-   git clone https://github.com/garykuepper/ggSwarm.git
+   git clone https://github.com/garykuepper/SkyFlies.git
    cd SkyFlies
    ```
 

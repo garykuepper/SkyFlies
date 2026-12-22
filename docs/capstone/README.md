@@ -1,14 +1,14 @@
 # ggSwarm Capstone (v1) — Frozen
 
 **Status:** Shipped 2026-04-24. This tree is frozen. Active development
-has moved to [`../ggswarm_live/`](../ggswarm_live/).
+has moved to [`../skyflies_live/`](../skyflies_live/).
 
 The capstone delivered a simulation-only multi-agent RL drone swarm using
 Isaac Lab, SKRL PPO, and a GATv2 graph attention policy. All artifacts
 referenced below describe the state of the project at submission.
 
 A snapshot of the code is tagged `v1.0.0-capstone` on the `capstone`
-branch.
+branch of the [ggSwarm repo](https://github.com/garykuepper/ggSwarm).
 
 ## Index
 
